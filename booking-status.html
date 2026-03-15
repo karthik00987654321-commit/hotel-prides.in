@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Booking Status | Pride Premier Bengaluru</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@300;400;600;700;800&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    body {
+      background-color: #f7f5f0;
+    }
+    .status-container {
+      max-width: 600px;
+      margin: 150px auto 100px;
+      padding: 50px 40px;
+      background: #fff;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      border-radius: 12px;
+      text-align: center;
+      border-top: 5px solid var(--gold-dark, #a37233);
+    }
+    .status-container h1 {
+      color: var(--gold-dark, #a37233);
+      font-family: 'Playfair Display', serif;
+      margin-bottom: 10px;
+      font-size: 2.2rem;
+    }
+    .status-icon {
+      font-size: 70px;
+      color: #28a745;
+      margin-bottom: 20px;
+    }
+    .details-box {
+      text-align: left;
+      background: #fdfdfd;
+      padding: 30px;
+      border: 1px solid #eaeaea;
+      border-radius: 8px;
+      margin: 30px 0;
+      font-family: 'Mulish', sans-serif;
+    }
+    .details-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 15px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid #f0f0f0;
+    }
+    .details-row:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+    .details-label {
+      color: #666;
+      font-weight: 600;
+    }
+    .details-value {
+      color: #333;
+      font-weight: 700;
+      text-align: right;
+    }
+    .email-notice {
+      font-size: 15px;
+      color: #555;
+      margin-top: 40px;
+      padding-top: 25px;
+      border-top: 1px solid #ddd;
+      background-color: #f0fbef;
+      padding: 15px;
+      border-radius: 6px;
+      border: 1px solid #c3e6cb;
+    }
+    .email-notice i {
+      color: #28a745;
+      margin-right: 8px;
+      font-size: 1.2rem;
+    }
+  </style>
+</head>
+<body>
+  <!-- ========== HEADER ========== -->
+  <header class="site-header scrolled" style="background: rgba(255, 255, 255, 0.95); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);">
+    <div class="header-inner">
+      <a href="index.html" class="logo" style="color: var(--gold-dark);">
+        <span class="logo-icon">P</span>
+        Pride Premier Bengaluru
+      </a>
+      <nav class="nav-links">
+        <a href="index.html" style="color: #333;">Home</a>
+        <a href="index.html#rooms" style="color: #333;">Rooms</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="status-container">
+    <i class="fas fa-check-circle status-icon"></i>
+    <h1>Booking Confirmed</h1>
+    <p>Thank you for choosing Pride Premier Bengaluru</p>
+    
+    <div class="details-box">
+      <div class="details-row">
+        <span class="details-label">Booking Status</span>
+        <span class="details-value" style="color: #28a745;">Confirmed <i class="fas fa-check"></i></span>
+      </div>
+      <div class="details-row">
+        <span class="details-label">Room Number</span>
+        <span class="details-value" id="roomNumber">Assigning...</span>
+      </div>
+      <div class="details-row">
+        <span class="details-label">Guests</span>
+        <span class="details-value" id="memberCount"></span>
+      </div>
+      <div class="details-row">
+        <span class="details-label">Room Type</span>
+        <span class="details-value" id="roomTypeDisplay"></span>
+      </div>
+      <div class="details-row">
+        <span class="details-label">Check-in</span>
+        <span class="details-value" id="checkInDate"></span>
+      </div>
+      <div class="details-row">
+        <span class="details-label">Check-out</span>
+        <span class="details-value" id="checkOutDate"></span>
+      </div>
+    </div>
+
+    <a href="index.html" class="btn-book" style="display: inline-block; text-decoration: none; padding: 15px 40px; font-size: 1.1rem;">Return to Homepage</a>
+
+    <div class="email-notice" id="emailNotice">
+      <i class="fas fa-paper-plane"></i> 
+      <strong>Email Sent:</strong> Room booked successfully. Confirmation details have been sent directly to <strong>sudeepchalavadi!@gmail.com</strong>.
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Parse URL parameters
+      const urlParams = new URLSearchParams(window.location.search);
+      const adults = parseInt(urlParams.get('adults') || '2');
+      const children = parseInt(urlParams.get('children') || '0');
+      const roomType = urlParams.get('roomType') || 'Room';
+      const checkIn = urlParams.get('checkIn') || 'N/A';
+      const checkOut = urlParams.get('checkOut') || 'N/A';
+      
+      const totalMembers = adults + children;
+      
+      // Generate a realistic random room number (e.g., floors 1-5, rooms 01-25)
+      const floor = Math.floor(Math.random() * 5) + 1;
+      const room = Math.floor(Math.random() * 25) + 1;
+      const roomNumber = `${floor}${room.toString().padStart(2, '0')}`;
+
+      // Populate data into UI
+      document.getElementById('memberCount').textContent = `${totalMembers} (${adults} Adults` + (children > 0 ? `, ${children} Children)` : `)`);
+      document.getElementById('roomNumber').textContent = roomNumber;
+      
+      // Format room type (e.g., deluxe-king -> Deluxe King)
+      const formattedRoomType = roomType.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
+      document.getElementById('roomTypeDisplay').textContent = formattedRoomType;
+      
+      document.getElementById('checkInDate').textContent = checkIn;
+      document.getElementById('checkOutDate').textContent = checkOut;
+      
+      // We use formsubmit.co to send a real email. 
+      // The first time this runs, formsubmit will send a verification link to this email address.
+      // Once verified, subsequent bookings will send the actual booking details.
+      const rawEmail = "sudeepchalavadi!@gmail.com";
+      const sanitizedEmail = rawEmail.replace('!', ''); 
+      
+      const form = document.createElement('form');
+      form.method = 'POST';
+      form.action = `https://formsubmit.co/${sanitizedEmail}`;
+      form.target = 'hidden_iframe'; // Submit to hidden iframe so we don't leave the page
+      
+      // Hidden iframe to handle the form response silently
+      const iframe = document.createElement('iframe');
+      iframe.name = 'hidden_iframe';
+      iframe.style.display = 'none';
+      document.body.appendChild(iframe);
+
+      // Form data
+      const fields = {
+        _subject: `Room Booked Successfully - Room ${roomNumber}`,
+        _captcha: 'false',
+        _template: 'table',
+        Message: 'A new room booking has been confirmed.',
+        'Booking Status': 'Confirmed',
+        'Room Number': roomNumber,
+        'Number of Guests': totalMembers + ` (${adults} Adults, ${children} Children)`,
+        'Room Type': formattedRoomType,
+        'Check-In': checkIn,
+        'Check-Out': checkOut
+      };
+
+      for (const [name, value] of Object.entries(fields)) {
+        const input = document.createElement('input');
+        input.type = 'hidden';
+        input.name = name;
+        input.value = value;
+        form.appendChild(input);
+      }
+
+      document.body.appendChild(form);
+      
+      // Small delay to ensure DOM is ready then submit
+      setTimeout(() => {
+        form.submit();
+      }, 500);
+    });
+  </script>
+</body>
+</html>

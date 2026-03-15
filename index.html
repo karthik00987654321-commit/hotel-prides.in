@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Luxury Hotel Near MG Road Bengaluru | Pride Premier Bengaluru</title>
+  <meta name="description" content="Pride Hotel is a 4-Star hotel in Bengaluru, located near MG road, offering luxury stay, amenities and exciting offers at an affordable price. Book Now!" />
+  <meta name="keywords" content="Pride Premier Bengaluru, Hotel in Bengaluru, Bengaluru Hotel" />
+  <meta name="theme-color" content="#be863c" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Luxury Hotel Near MG Road Bengaluru | Pride Premier Bengaluru" />
+  <meta property="og:type" content="website" />
+  <meta property="og:description" content="Pride Hotel is a 4-Star hotel in Bengaluru, located near MG road, offering luxury stay, amenities and exciting offers at an affordable price. Book Now!" />
+  <meta property="og:image" content="images/hotel-exterior.png" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@300;400;600;700;800&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Hotel",
+    "name": "Pride Premier Bengaluru",
+    "description": "Pride Hotel is a 4-Star hotel in Bengaluru, located near MG road, offering luxury stay, amenities and exciting offers at an affordable price.",
+    "telephone": "+91 80 4348 4348",
+    "email": "reservations.bglr@pridehotel.com",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "93, Richmond Rd, Langford Gardens",
+      "addressLocality": "Bengaluru",
+      "addressRegion": "Karnataka",
+      "postalCode": "560025",
+      "addressCountry": "IN"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": "12.9649637",
+      "longitude": "77.5994223"
+    },
+    "starRating": { "@type": "Rating", "ratingValue": "4" }
+  }
+  </script>
+</head>
+<body>
+
+  <!-- ========== HEADER ========== -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="#" class="logo" id="logo">
+        <span class="logo-icon">P</span>
+        Pride Premier Bengaluru
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#rooms">Rooms</a>
+        <a href="#dining">Dining</a>
+        <a href="#events">Events</a>
+        <a href="#spa">Spa</a>
+        <a href="#amenities">Amenities</a>
+        <a href="#contact">Contact</a>
+        <button class="btn-book" id="btnBookNav" onclick="openBookingModal()">Book Now</button>
+      </nav>
+
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ========== HERO CAROUSEL ========== -->
+  <section class="hero" id="hero">
+    <div class="hero-slide active" data-index="0">
+      <img src="images/hotel-exterior.png" alt="Pride Premier Bengaluru hotel exterior at golden hour" />
+      <div class="hero-overlay"></div>
+    </div>
+    <div class="hero-slide" data-index="1">
+      <img src="images/hotel-lobby.png" alt="Elegant hotel lobby with chandelier and marble floors" />
+      <div class="hero-overlay"></div>
+    </div>
+    <div class="hero-slide" data-index="2">
+      <img src="images/hotel-suite.png" alt="Luxury hotel suite with king-size bed and city view" />
+      <div class="hero-overlay"></div>
+    </div>
+    <div class="hero-slide" data-index="3">
+      <img src="images/hotel-spa.png" alt="Spa treatment room with warm candlelight ambiance" />
+      <div class="hero-overlay"></div>
+    </div>
+    <div class="hero-slide" data-index="4">
+      <img src="images/hotel-restaurant.png" alt="Fine dining restaurant with elegant table settings" />
+      <div class="hero-overlay"></div>
+    </div>
+
+    <div class="hero-caption" id="heroCaption">
+      <h1>Welcome to Pride Premier Bengaluru</h1>
+      <p>Where convenience meets luxury on Richmond Road</p>
+      <button class="btn-book" onclick="openBookingModal()">Book Your Stay</button>
+    </div>
+
+    <button class="hero-arrow prev" id="heroPrev" aria-label="Previous slide">
+      <i class="fas fa-chevron-left"></i>
+    </button>
+    <button class="hero-arrow next" id="heroNext" aria-label="Next slide">
+      <i class="fas fa-chevron-right"></i>
+    </button>
+
+    <div class="hero-dots" id="heroDots">
+      <span class="hero-dot active" data-index="0"></span>
+      <span class="hero-dot" data-index="1"></span>
+      <span class="hero-dot" data-index="2"></span>
+      <span class="hero-dot" data-index="3"></span>
+      <span class="hero-dot" data-index="4"></span>
+    </div>
+  </section>
+
+  <!-- ========== WELCOME ========== -->
+  <section class="section section-light" id="welcome">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <span class="accent-line"></span>
+        <h2>Where Convenience Meets Luxury</h2>
+      </div>
+      <div class="welcome-text animate-on-scroll">
+        Pride Hotel is an upmarket luxury hotel, located near MG Road Bengaluru, with well-designed decor portraying grandeur. We offer a surreal experience with our hospitality and authentic local experiences. Our lavish rooms in Bengaluru provide world-class comfort and a unique blend of traditional hospitality with modern amenities. We have 100 elegant and ornate rooms to lodge a good number of guests conveniently. Discover our wide selection of luxury amenities, delicious cuisine, and special offers exclusively for our guests.
+        <em>We are sure to find ways to make your stay memorable.</em>
+      </div>
+      <div class="video-wrapper animate-on-scroll">
+        <iframe src="https://www.youtube.com/embed/LIcjDZbML04" title="Pride Premier Bengaluru hotel tour" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== ROOMS ========== -->
+  <section class="section section-cream" id="rooms">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <span class="accent-line"></span>
+        <h2>Relish Your Vacation With Comfortable Stay</h2>
+        <p>Discover our elegantly appointed rooms and suites with premium amenities</p>
+      </div>
+
+      <div class="rooms-grid">
+        <!-- Suite -->
+        <div class="room-card animate-on-scroll">
+          <div class="room-card-img">
+            <img src="images/hotel-suite.png" alt="Spacious hotel suite with separate living area" />
+            <span class="room-badge">Premium</span>
+          </div>
+          <div class="room-card-body">
+            <h3>Suites</h3>
+            <div class="room-size">520 sq. ft. · Up to 3 Guests</div>
+            <p>Step into our spacious Suite equipped with a separate living area, in-room safe, king size bed, and more — perfect for discerning travelers.</p>
+            <div class="room-amenities">
+              <span class="room-amenity"><i class="fas fa-wifi"></i> Wi-Fi</span>
+              <span class="room-amenity"><i class="fas fa-tv"></i> Smart TV</span>
+              <span class="room-amenity"><i class="fas fa-bath"></i> Bathtub</span>
+              <span class="room-amenity"><i class="fas fa-lock"></i> Safe</span>
+            </div>
+            <a href="#" class="btn-outline" onclick="openBookingModal(); return false;">Book Now</a>
+          </div>
+        </div>
+
+        <!-- Deluxe King -->
+        <div class="room-card animate-on-scroll">
+          <div class="room-card-img">
+            <img src="images/hotel-suite.png" alt="Deluxe King Room with modern decor" />
+          </div>
+          <div class="room-card-body">
+            <h3>Deluxe King Room</h3>
+            <div class="room-size">273 sq. ft. · Up to 3 Guests</div>
+            <p>Delve into comfort with our Deluxe King Room, equipped with air-conditioners, high-speed Wi-Fi, television, and premium bath amenities.</p>
+            <div class="room-amenities">
+              <span class="room-amenity"><i class="fas fa-wifi"></i> Wi-Fi</span>
+              <span class="room-amenity"><i class="fas fa-tv"></i> TV</span>
+              <span class="room-amenity"><i class="fas fa-snowflake"></i> A/C</span>
+              <span class="room-amenity"><i class="fas fa-glass-martini-alt"></i> Minibar</span>
+            </div>
+            <a href="#" class="btn-outline" onclick="openBookingModal(); return false;">Book Now</a>
+          </div>
+        </div>
+
+        <!-- Superior King -->
+        <div class="room-card animate-on-scroll">
+          <div class="room-card-img">
+            <img src="images/hotel-lobby.png" alt="Superior King Room with elegant furnishing" />
+          </div>
+          <div class="room-card-body">
+            <h3>Superior King Room</h3>
+            <div class="room-size">273 sq. ft. · Up to 3 Guests</div>
+            <p>Experience elegance and comfort with our Superior King Room equipped with a plush king bed, wardrobe, and thoughtful modern touches throughout.</p>
+            <div class="room-amenities">
+              <span class="room-amenity"><i class="fas fa-wifi"></i> Wi-Fi</span>
+              <span class="room-amenity"><i class="fas fa-tv"></i> TV</span>
+              <span class="room-amenity"><i class="fas fa-snowflake"></i> A/C</span>
+            </div>
+            <a href="#" class="btn-outline" onclick="openBookingModal(); return false;">Book Now</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== DINING ========== -->
+  <section class="section section-light" id="dining">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <span class="accent-line"></span>
+        <h2>Enjoy Fine Dining At Pride Premier Bengaluru</h2>
+      </div>
+
+      <div class="dining-grid animate-on-scroll">
+        <div class="dining-card">
+          <img src="images/hotel-bar.png" alt="Fuel Resto Bar sitting area with ambient lighting" />
+          <div class="dining-card-overlay">
+            <h3>Fuel — Resto Bar</h3>
+          </div>
+        </div>
+        <div class="dining-card">
+          <img src="images/hotel-restaurant.png" alt="Café Treat all day dining restaurant" />
+          <div class="dining-card-overlay">
+            <h3>Café Treat — All Day Dining</h3>
+          </div>
+        </div>
+        <div class="dining-card">
+          <img src="images/hotel-lobby.png" alt="Puran Da Dhaba rooftop restaurant" />
+          <div class="dining-card-overlay">
+            <h3>Puran Da Dhaba — Rooftop</h3>
+          </div>
+        </div>
+      </div>
+
+      <div class="dining-description animate-on-scroll">
+        <p>We offer a beautiful and comfortable dining space in addition to our mesmerizing culinary art and elegant music. Relish your afternoon tea in serenity at <strong>Café Treat</strong>. Enjoy mouth-watering traditional cuisine at our rooftop restaurant, <strong>Puran Da Dhaba</strong>. Our <strong>Fuel Bar</strong> offers an à la carte selection of appetizers, desserts, and classic signature cocktails.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== MEETINGS & EVENTS ========== -->
+  <section class="split-section" id="events">
+    <div class="split-image animate-on-scroll">
+      <img src="images/hotel-conference.png" alt="Imperial conference hall with theater setup" />
+    </div>
+    <div class="split-content animate-on-scroll">
+      <h2>Meetings &amp; Events</h2>
+      <p>We have a variety of conference and banquet halls for our guests at Pride — one of the best hotels on Richmond Road, Bengaluru. We provide you with ultimate privacy and luxurious amenities to enjoy on your special day. Plan your dream event with us at the Crystal Hall and make it a memory of a lifetime. We also offer large spacious areas at our Opal, Imperial, Royal, and Senate conference halls.</p>
+      <a href="#" class="btn-outline" onclick="openBookingModal(); return false;">Plan Your Event</a>
+    </div>
+  </section>
+
+  <!-- ========== SPA & WELLNESS ========== -->
+  <section class="split-section reverse-mobile" id="spa">
+    <div class="split-content split-dark animate-on-scroll">
+      <h2>Relax &amp; Pamper Yourself at Aadhya Wellness Spa</h2>
+      <p>Our spa in Bengaluru offers an extensive range of treatment therapies inspired by Swedish and Thai traditions of well-being that impart a sense of relaxation in luxury. Select from pain-soothing therapies to manicure, pedicure, and many services individually tailored to your needs.</p>
+      <a href="#" class="btn-outline" style="border-color: var(--gold-light); color: var(--gold-light);">Explore Spa</a>
+    </div>
+    <div class="split-image animate-on-scroll">
+      <img src="images/hotel-spa.png" alt="Spa room with candles and relaxing ambiance" />
+    </div>
+  </section>
+
+  <!-- ========== AMENITIES BAR ========== -->
+  <section class="amenities-bar" id="amenities">
+    <div class="container">
+      <div class="section-header" style="margin-bottom: 50px;">
+        <span class="accent-line"></span>
+        <h2 style="color: #fff;">Hotel Amenities</h2>
+      </div>
+      <div class="amenities-grid">
+        <div class="amenity-item animate-on-scroll">
+          <div class="amenity-icon"><i class="fas fa-utensils"></i></div>
+          <span class="amenity-name">Punjabi &amp; North Indian Buffet</span>
+        </div>
+        <div class="amenity-item animate-on-scroll">
+          <div class="amenity-icon"><i class="fas fa-tree"></i></div>
+          <span class="amenity-name">2.6 km to Cubbon Park</span>
+        </div>
+        <div class="amenity-item animate-on-scroll">
+          <div class="amenity-icon"><i class="fas fa-train-subway"></i></div>
+          <span class="amenity-name">3.5 km from MG Road Metro</span>
+        </div>
+        <div class="amenity-item animate-on-scroll">
+          <div class="amenity-icon"><i class="fas fa-dumbbell"></i></div>
+          <span class="amenity-name">Gym &amp; Bar</span>
+        </div>
+        <div class="amenity-item animate-on-scroll">
+          <div class="amenity-icon"><i class="fas fa-bath"></i></div>
+          <span class="amenity-name">Bathtub (Suite rooms)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>Pride Premier Bengaluru</h3>
+          <p class="footer-address">93, Richmond Rd, Langford Gardens,<br />Bengaluru, Karnataka 560025, India</p>
+          <div class="footer-contact-item">
+            <i class="fas fa-phone"></i>
+            <a href="tel:+918043484348">+91 80 4348 4348</a>
+          </div>
+          <div class="footer-contact-item">
+            <i class="fas fa-envelope"></i>
+            <a href="mailto:reservations.bglr@pridehotel.com">reservations.bglr@pridehotel.com</a>
+          </div>
+          <div class="social-links">
+            <a href="https://www.facebook.com/ThePrideHotels/" target="_blank" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://www.instagram.com/thepridehotels/" target="_blank" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-link" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#rooms">Rooms</a></li>
+            <li><a href="#dining">Restaurants</a></li>
+            <li><a href="#events">Plan Your Events</a></li>
+            <li><a href="#spa">Experiences</a></li>
+            <li><a href="#">Gallery</a></li>
+            <li><a href="#">Offers</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Our Hotels</h4>
+          <ul>
+            <li><a href="#">Pride Plaza Ahmedabad</a></li>
+            <li><a href="#">Pride Premier Chennai</a></li>
+            <li><a href="#">Pride Plaza New Delhi</a></li>
+            <li><a href="#">Pride Premier Pune</a></li>
+            <li><a href="#">Pride Plaza Kolkata</a></li>
+            <li><a href="#">Pride Hotel Nagpur</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Media &amp; News</a></li>
+            <li><a href="#">Investor Relations</a></li>
+            <li><a href="#">Terms &amp; Conditions</a></li>
+            <li><a href="#">Partner With Us</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        &copy; 2026 Pride Hotels Group. All rights reserved. | <a href="#">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========== BOOKING MODAL ========== -->
+  <div class="modal-overlay" id="bookingModal">
+    <div class="modal-content">
+      <button class="modal-close" id="modalClose" aria-label="Close booking form">&times;</button>
+      <h3>Book Your Stay</h3>
+      <p class="modal-subtitle">Pride Premier Bengaluru — Richmond Road</p>
+      <form id="bookingForm" onsubmit="handleBooking(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="checkIn">Check-in</label>
+            <input type="date" id="checkIn" required />
+          </div>
+          <div class="form-group">
+            <label for="checkOut">Check-out</label>
+            <input type="date" id="checkOut" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="adults">Adults</label>
+            <select id="adults">
+              <option value="1">1 Adult</option>
+              <option value="2" selected>2 Adults</option>
+              <option value="3">3 Adults</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="children">Children</label>
+            <select id="children">
+              <option value="0" selected>0 Children</option>
+              <option value="1">1 Child</option>
+              <option value="2">2 Children</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="roomType">Room Type</label>
+          <select id="roomType">
+            <option value="deluxe-king">Deluxe King Room</option>
+            <option value="deluxe-twin">Deluxe Twin Room</option>
+            <option value="superior-king">Superior King Room</option>
+            <option value="superior-twin">Superior Twin Room</option>
+            <option value="suite">Suite</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-submit" id="btnSubmitBooking">Check Availability</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========== BACK TO TOP ========== -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>
